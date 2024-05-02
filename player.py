@@ -1,6 +1,7 @@
 from entity import Entity
-import color_defs
+import utils.color_defs as color_defs
 import pygame
+from Weapon import Weapon
 
 PLAYER_SIZE = 50
 PLAYER_COLOR = color_defs.PLAYER_COLOR
@@ -9,10 +10,12 @@ PLAYER_SPEED = 2
 
 class Player(Entity):
 
-    def __init__(self, x, y, image_path:str, size=PLAYER_SIZE, color=PLAYER_COLOR, speed=PLAYER_SPEED):
+    def __init__(self, x, y, image_path:str, size=PLAYER_SIZE, color=PLAYER_COLOR, speed=PLAYER_SPEED, weapon:Weapon=None):
         super().__init__(size, color, x, y, speed, image_path=image_path)
         self.rect.right = x
         self.rect.top = y
+        self.weapon = weapon
+
 
     def update(self):
         # Key press detection
@@ -27,6 +30,8 @@ class Player(Entity):
         if keys[pygame.K_s]:
            self.rect.top += self.speed
 
-        # self.move(self._x_dir * self.speed, self._y_dir * self.speed)        
-        # self._x_dir = 0
-        # self._y_dir = 0
+        if self.weapon:
+            self.weapon.stabbing(self.rect.centerx, self.rect.centery)
+
+    def add_weapon(self, weapon:Weapon):
+        self.weapon = weapon

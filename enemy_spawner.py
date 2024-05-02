@@ -1,6 +1,7 @@
 from enemy import Enemy
 import random
 import pygame
+import utils.path_defs as path_defs
 
 class EnemySpawner():
 
@@ -16,7 +17,7 @@ class EnemySpawner():
     def spawn_enemy(self):
         x = random.randrange(0, self.screen_width)
         y = random.randrange(0, self.screen_height)
-        enemy = Enemy(x, y, "assets/enemy.bmp")
+        enemy = Enemy(x, y, path_defs.ENEMY_ASSET_PATH)
         return enemy
         
 

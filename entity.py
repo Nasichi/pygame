@@ -9,7 +9,7 @@ class Entity(pygame.sprite.Sprite):
         self.x = x
         self.y = y
         self.speed = speed
-        self.image = pygame.image.load(image_path).convert()
+        self.image = pygame.image.load(image_path).convert_alpha()
         self.rect = self.image.get_rect()
 
     def move(self, x_dir, y_dir):

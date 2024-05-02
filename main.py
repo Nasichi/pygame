@@ -1,15 +1,16 @@
 import pygame
 import sys
 from player import Player
-from enemy import Enemy
-import color_defs
+import utils.color_defs as color_defs
+import utils.path_defs as path_defs
+import utils.config as config
 from enemy_spawner import EnemySpawner
 from Weapon import Weapon
 
 # Initialize Pygame
 pygame.init()
 
-FPS = 120
+FPS = config.FPS
 
 # Screen dimensions
 SCREEN_WIDTH, SCREEN_HEIGHT = 1280, 800
@@ -18,24 +19,19 @@ clock = pygame.time.Clock()
 
 background = pygame.Surface(screen.get_size())
 background = background.convert()
-background.fill((50, 50, 50))
+background.fill(color_defs.BACKGROUND_COLOR)
 screen.blit(background, (0, 0))
 
-player = Player(x=SCREEN_WIDTH // 2, y=SCREEN_HEIGHT // 2, image_path="assets/player.bmp")
-weapon = Weapon(player.x, player.y, image_path="assets/sword.bmp")
-
+player = Player(x=SCREEN_WIDTH // 2, y=SCREEN_HEIGHT // 2, image_path=path_defs.PLAYER_ASSET_PATH)
+weapon = Weapon(player.x, player.y, image_path=path_defs.SWORD_ASSET_PATH)
+player.add_weapon(weapon=weapon)
 
 enemy_spawner = EnemySpawner(SCREEN_WIDTH, SCREEN_HEIGHT)
 
-# all_entities_list = []
-# all_entities_list.add(weapon)
-
-# Initialize sword
-
+# Group all of sprites in the game to update all of them
 all_sprite_group = pygame.sprite.Group()
 all_sprite_group.add(weapon, player)
 
-# Game loop flag
 running = True
 
 frame_counter = 0
@@ -62,6 +58,7 @@ while running:
         all_sprite_group.add(enemy)
 
     enemy_spawner.update_enemies(frame_counter=frame_counter)
+
     # Update all sprites
     # Clear the screen
     # Blit the updates

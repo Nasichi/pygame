@@ -1,5 +1,5 @@
 from entity import Entity
-import color_defs
+import utils.color_defs as color_defs
 import random
 
 ENEMY_SIZE = 50
