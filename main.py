@@ -48,12 +48,11 @@ while running:
         mouse_buttons = pygame.mouse.get_pressed()
         if mouse_buttons[0]:
             if not weapon.is_animation_active:
-                print("pew")
                 mx, my = pygame.mouse.get_pos()
                 weapon.target_x = mx
                 weapon.target_y = my
                 weapon.is_animation_active = True
-                
+
     # Collision detection
     collision_manager.check_weapon_collision(weapon, enemy_spawner.enemy_sprite_group)
     

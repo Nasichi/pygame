@@ -81,9 +81,8 @@ class Weapon(pygame.sprite.Sprite):
                 self.rect = self.image.get_rect(center=self.rect.center)
                 
                 self.animation_counter += 1
-                
+
             else:
-                print("animation finish")
                 self.rect.centerx = self.target_x
                 self.rect.centery = self.target_y
                 self.is_animation_active = False  # Stop the weapon once the target is reached
