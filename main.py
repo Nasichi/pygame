@@ -6,6 +6,8 @@ import utils.path_defs as path_defs
 import utils.config as config
 from enemy_spawner import EnemySpawner
 from Weapon import Weapon
+import collision_manager
+
 
 # Initialize Pygame
 pygame.init()
@@ -27,9 +29,10 @@ weapon = Weapon(player.x, player.y, image_path=path_defs.SWORD_ASSET_PATH)
 player.add_weapon(weapon=weapon)
 
 enemy_spawner = EnemySpawner(SCREEN_WIDTH, SCREEN_HEIGHT)
+collision_manager = collision_manager.CollisionManager()
 
 # Group all of sprites in the game to update all of them
-all_sprite_group = pygame.sprite.Group()
+all_sprite_group = pygame.sprite.LayeredUpdates()
 all_sprite_group.add(weapon, player)
 
 running = True
@@ -42,16 +45,18 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-        elif event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == 1:  # Left mouse button
+        mouse_buttons = pygame.mouse.get_pressed()
+        if mouse_buttons[0]:
+            if not weapon.is_animation_active:
+                print("pew")
                 mx, my = pygame.mouse.get_pos()
-                weapon.active = True
                 weapon.target_x = mx
                 weapon.target_y = my
-
-                # weapon.print_attributes()
+                weapon.is_animation_active = True
                 
-
+    # Collision detection
+    collision_manager.check_weapon_collision(weapon, enemy_spawner.enemy_sprite_group)
+    
     # Spawning stuff
     enemy = enemy_spawner.random_spawner(0.01)
     if enemy:
@@ -70,7 +75,6 @@ while running:
     clock.tick(FPS)
 
     frame_counter += 1
-
 
 # Quit Pygame
 pygame.quit()

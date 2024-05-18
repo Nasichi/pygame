@@ -9,8 +9,7 @@ class EnemySpawner():
         self.screen_width = screen_width
         self.screen_height = screen_height
 
-        self.enemy_list = [] # TODO can maybe be replaced with a single counter?
-        self.enemy_group = pygame.sprite.Group()
+        self.enemy_sprite_group = pygame.sprite.Group()
         self.MAX_ENEMIES_ON_SCREEN = 5
 
 
@@ -22,7 +21,7 @@ class EnemySpawner():
         
 
     def update_enemies(self, frame_counter:int):
-        for enemy in self.enemy_group:
+        for enemy in self.enemy_sprite_group:
             enemy.frame_counter = frame_counter
 
     def random_spawner(self, spawn_chance:float):
@@ -31,9 +30,8 @@ class EnemySpawner():
         Args:
             spawn_chance (float):
         """
-        if len(self.enemy_list) < self.MAX_ENEMIES_ON_SCREEN:
+        if len(self.enemy_sprite_group) < self.MAX_ENEMIES_ON_SCREEN:
             if random.random() < spawn_chance:
                 enemy = self.spawn_enemy()
-                self.enemy_list.append(enemy)   
-                self.enemy_group.add(enemy)
+                self.enemy_sprite_group.add(enemy)
                 return enemy

@@ -1,5 +1,6 @@
 from entity import Entity
 import utils.color_defs as color_defs
+import utils.layer_defs as layer_defs
 import pygame
 from Weapon import Weapon
 
@@ -15,6 +16,8 @@ class Player(Entity):
         self.rect.right = x
         self.rect.top = y
         self.weapon = weapon
+
+        self._layer = layer_defs.PLAYER_LAYER
 
 
     def update(self):
@@ -32,6 +35,7 @@ class Player(Entity):
 
         if self.weapon:
             self.weapon.stabbing(self.rect.centerx, self.rect.centery)
+            self.weapon.update_weapon_position(self.rect.centerx, self.rect.centery)
 
     def add_weapon(self, weapon:Weapon):
         self.weapon = weapon
